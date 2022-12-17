@@ -35,7 +35,7 @@ const data = {
 const sendRequestXML = smevSoap.sendRequest (OriginalMessageID, data, 'dom-gosuslugi-ru-smev3-debt-responses.xsd')
 const getResponseXML = smevSoap.getResponse ()
 
-const MessageId      = '9552f341-4b2b-4cb3-b0b5-fea58fa165e1'
+const MessageId      = smevSoap.getMessageId (responseResponseXML)
 const ackXML         = smevSoap.ack (MessageId)
 ```
 # Конструктор
@@ -111,6 +111,16 @@ const getResponseXML = smevSoap.getResponse (/*, {
 | ---- | ------------ | -------- | ---------- |
 | `Id` | `'U9552f341-4b2b-4cb3-b0b5-fea58fa165e1'` | Атрибут `Id` |  |
 | `Timestamp` | `new Date ()` | Метка времени в `MessageTypeSelector` | |
+
+## `getMessageId`
+Читает из данного XML содержимое первого встреченного элемента с локальным именем `MessageId`.
+```js
+const MessageId = smevSoap.getMessageId (responseResponseXML)
+```
+
+В отличие от остальных методов, этот не генерирует, а, наоборот, разбирает XML. Извлекаемое им значение далее нужно для составления запроса `Ack`.
+
+`responseResponseXML` должен быть полученным от СМЭВ SOAP-сообщением, содержащим `GetResponseResponse`.
 
 ## `ack`
 Генерирует SOAP-конверт, содержащий элемент СМЭВ `AckRequest` для заданного `MessageID`.
