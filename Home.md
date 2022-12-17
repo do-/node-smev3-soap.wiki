@@ -47,3 +47,32 @@ const smevSoap = new SmevSoap (/*{
 | `smev`  | `'1.1'`  | Версия СМЭВ | Пока допустимо только '1.1' |
 | `declaration`  | `{encoding: 'UTF-8'}` | Содержимое декларации XML | Можно подавить вывод декларации, указав `null`, или же установить собствееный `encoding`. В последнем случае, скорее всего, потребуется дополнительное перекодирование результата, поскольку XML генерируется всегда как String|
 | `header` | `undefined`  | Содержимое SOAP-элемента Header | По умолчанию (`undefined`) `Header` отсутствует. Иначе он генерируется, причём значение опции `header` подставляется внутрь как есть (без замены скобок, кавычек и т. п.). В частности, если требуется пустой `Header`, можно указать здесь строку нулевой длины (`''`)|
+
+# Методы
+## `sendRequest `
+```js
+const {SmevSoap} = require ('smev3-soap')
+const smevSoap = new SmevSoap ()
+
+const OriginalMessageID = '59a8e1bd-7cdd-11ed-a125-005056a5851b'
+const data = {
+  ExportDebtRequestsRequest: {	
+    "information-system-id": "b94248ec-d124-4314-a751-8b4774e07a23",
+    "organization-id": "33b5b356-0f18-433a-9b94-c27e9eab20c8",
+    "request-id": [
+      "00340f85-770f-11ed-a004-fb0ae3eac2d0",
+      "02fa3465-770f-11ed-8349-a9c992e8328b",
+    ],
+  }
+}
+
+const sendRequestXML = smevSoap.sendRequest (OriginalMessageID, data, 'dom-gosuslugi-ru-smev3-debt-responses.xsd'/*, {
+// Id: 1,
+// test: true,
+}*/)
+```
+### Опции
+| Имя  | По умолчанию | Описание | Примечание |
+| ---- | ------------ | -------- | ---------- |
+| `Id` | `'U' + OriginalMessageID` | Атрибут `Id` | Используется для обозначения подписываемого элемента. Значение самостоятельного смысла не имеет, так что необходимость в его использовании маловероятна |
+| `test` | `false` | Лобавлять ли `TestMessage` | При истинном значении этой опции `TestMessage` добавляется |
