@@ -30,3 +30,12 @@ const getResponseXML = smevSoap.getResponse ()
 const MessageId      = '9552f341-4b2b-4cb3-b0b5-fea58fa165e1'
 const ackXML         = smevSoap.ack (MessageId)
 ```
+# Конструктор
+```js
+const smevSoap = new SmevSoap (/*{...опции...}*/)
+```
+Создаёт экземпляр объекта, пригодный для генерации множества SOAP-сообщений с аналогичным набором опций.
+## Опции
+| Имя  | По умолчанию | Описание | Примечание |
+| ---- | ------------ | -------- | ---------- |
+| `soap`  | '1.1'  | Версия SOAP | Допустимо '1.1' или '1.2' |
