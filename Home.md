@@ -32,7 +32,12 @@ const ackXML         = smevSoap.ack (MessageId)
 ```
 # Конструктор
 ```js
-const smevSoap = new SmevSoap (/*{...опции...}*/)
+const smevSoap = new SmevSoap (/*{
+//  soap: '1.1',
+//  smev: '1.1',
+//  declaration: {encoding: 'UTF-8'},
+//  header: '',
+}*/)
 ```
 Создаёт экземпляр объекта, пригодный для генерации множества SOAP-сообщений с аналогичным набором опций.
 ## Опции
