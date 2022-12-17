@@ -17,11 +17,11 @@ const smevSoap = new SmevSoap ()
 const OriginalMessageID = '59a8e1bd-7cdd-11ed-a125-005056a5851b'
 const data = {
   ExportDebtRequestsRequest: {	
-    "information-system-id": "b94248ec-d124-4314-a751-8b4774e07a23",
-    "organization-id": "33b5b356-0f18-433a-9b94-c27e9eab20c8",
+    "information-system-id": "1c33b13d-992f-4eb5-b891-7bf845fda440",
+    "organization-id": "360617e3-6813-4481-9c45-43a574f6b1af",
     "request-id": [
-      "00340f85-770f-11ed-a004-fb0ae3eac2d0",
-      "02fa3465-770f-11ed-8349-a9c992e8328b",
+      "eb629532-8995-483f-b9fc-018ee5e5d8cd",
+      "fd34f457-c8a8-4b95-8a72-1b6ce00cb6c1",
     ],
   }
 }
@@ -59,11 +59,11 @@ const smevSoap = new SmevSoap ()
 const OriginalMessageID = '59a8e1bd-7cdd-11ed-a125-005056a5851b'
 const data = {
   ExportDebtRequestsRequest: {	
-    "information-system-id": "b94248ec-d124-4314-a751-8b4774e07a23",
-    "organization-id": "33b5b356-0f18-433a-9b94-c27e9eab20c8",
+    "information-system-id": "1c33b13d-992f-4eb5-b891-7bf845fda440",
+    "organization-id": "360617e3-6813-4481-9c45-43a574f6b1af",
     "request-id": [
-      "00340f85-770f-11ed-a004-fb0ae3eac2d0",
-      "02fa3465-770f-11ed-8349-a9c992e8328b",
+      "eb629532-8995-483f-b9fc-018ee5e5d8cd",
+      "fd34f457-c8a8-4b95-8a72-1b6ce00cb6c1",
     ],
   }
 }
@@ -73,8 +73,16 @@ const sendRequestXML = smevSoap.sendRequest (OriginalMessageID, data, 'dom-gosus
 // test: true,
 }*/)
 ```
+### Параметры
+| Имя  | Описание | Примечание |
+| ---- | -------- | ---------- |
+| `OriginalMessageID` | Идентификатор отправляемого сообщения | В результате подставляется в элемент `MessageID` |
+| `data` | Объект данных для упаковки согласно схеме |  |
+| `path` | Путь к корневому файлу XML-схемы | Или объект `XMLSchemata`, полученный из него |
+| `options` | Набор опций | См. следующий раздел |
+
 ### Опции
 | Имя  | По умолчанию | Описание | Примечание |
 | ---- | ------------ | -------- | ---------- |
 | `Id` | `'U' + OriginalMessageID` | Атрибут `Id` | Используется для обозначения подписываемого элемента. Значение самостоятельного смысла не имеет, так что необходимость в его использовании маловероятна |
-| `test` | `false` | Лобавлять ли `TestMessage` | При истинном значении этой опции `TestMessage` добавляется |
+| `test` | `false` | Добавлять ли `TestMessage` | При истинном значении этой опции `TestMessage` добавляется |
