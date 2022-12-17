@@ -113,7 +113,7 @@ const getResponseXML = smevSoap.getResponse (/*, {
 | `Timestamp` | `new Date ()` | Метка времени в `MessageTypeSelector` | |
 
 ## `ack`
-Генерирует SOAP-конверт, содержащий элемент СМЭВ `AckRequest`.
+Генерирует SOAP-конверт, содержащий элемент СМЭВ `AckRequest` для заданного `MessageID`.
 
 ```js
 const ackXML = smevSoap.ack (MessageID /*, {
