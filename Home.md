@@ -58,10 +58,9 @@ const smevSoap = new SmevSoap (/*{
 
 # Методы
 ## `sendRequest `
-```js
-const {SmevSoap} = require ('smev3-soap')
-const smevSoap = new SmevSoap ()
+Генерирует SOAP-конверт, содержащий элемент СМЭВ `SendRequestRequest` с содержимым (`SenderProvidedRequestData`), которое получено из заданного объекта данных по требуемой "схеме вида сведений".
 
+```js
 const OriginalMessageID = '59a8e1bd-7cdd-11ed-a125-005056a5851b'
 const data = {
   ExportDebtRequestsRequest: {	
@@ -92,3 +91,23 @@ const sendRequestXML = smevSoap.sendRequest (OriginalMessageID, data, 'dom-gosus
 | ---- | ------------ | -------- | ---------- |
 | `Id` | `'U' + OriginalMessageID` | Атрибут `Id` | Используется для обозначения подписываемого элемента. Значение самостоятельного смысла не имеет, так что необходимость в его использовании маловероятна |
 | `test` | `false` | Добавлять ли `TestMessage` | При истинном значении этой опции `TestMessage` добавляется |
+
+## `getResponse`
+Генерирует SOAP-конверт, содержащий элемент СМЭВ `GetResponseRequest`.
+
+```js
+const getResponseXML = smevSoap.getResponse (/*, {
+// Id: 1,
+// Timestamp: new Date (),
+}*/)
+```
+### Параметры
+| Имя  | Описание | Примечание |
+| ---- | -------- | ---------- |
+| `options` | Набор опций | См. следующий раздел |
+
+### Опции
+| Имя  | По умолчанию | Описание | Примечание |
+| ---- | ------------ | -------- | ---------- |
+| `Id` | `'U9552f341-4b2b-4cb3-b0b5-fea58fa165e1'` | Атрибут `Id` | Используется для обозначения подписываемого элемента. Значение самостоятельного смысла не имеет, так что необходимость в его использовании маловероятна |
+| `Timestamp` | `new Date ()` | Метка времени в `MessageTypeSelector` | |
