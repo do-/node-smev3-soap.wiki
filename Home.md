@@ -77,8 +77,8 @@ const sendRequestXML = smevSoap.sendRequest (OriginalMessageID, data, 'dom-gosus
 | Имя  | Описание | Примечание |
 | ---- | -------- | ---------- |
 | `OriginalMessageID` | Идентификатор отправляемого сообщения | В результате подставляется в элемент `MessageID` |
-| `data` | Объект данных для упаковки согласно схеме |  |
-| `path` | Путь к корневому файлу XML-схемы | Или объект `XMLSchemata`, полученный из него |
+| `data` | Объект данных для упаковки согласно схеме |  Подробнее о сериализации см. [`XMLMarshaller`](https://github.com/do-/node-xml-toolkit/wiki/XMLMarshaller) |
+| `path` | Путь к корневому файлу XML-схемы | Или объект [`XMLSchemata`](https://github.com/do-/node-xml-toolkit/wiki/XMLSchemata), полученный из него |
 | `options` | Набор опций | См. следующий раздел |
 
 ### Опции
